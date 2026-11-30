@@ -561,6 +561,9 @@ def _build_parser() -> argparse.ArgumentParser:
     except Exception:
         pass
 
+    from dws_agent.group_agent.cli import register_group_agent
+
+    register_group_agent(sub)
     return p
 
 

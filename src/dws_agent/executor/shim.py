@@ -196,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
                 level=None,
                 decision="DENY",
                 reason="write command without valid DWS_GATE_TOKEN",
-                detail={"argv_norm": norm},
+                detail={"argv_norm": norm[:3] if norm[:3] == ["chat", "message", "send-by-bot"] else norm},
                 pid=os.getpid(),
             )
             sys.stderr.write(
@@ -232,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
         level="R0" if not write else None,
         decision="AUTO" if not write else "HUMAN_CONFIRM",
         reason="invoking dws binary",
-        detail={"dws_bin": dws_bin, "argv_norm": norm},
+        detail={"dws_bin": dws_bin, "argv_norm": norm[:3] if norm[:3] == ["chat", "message", "send-by-bot"] else norm},
         pid=os.getpid(),
     )
 

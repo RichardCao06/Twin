@@ -72,6 +72,8 @@ dws-agent task publish  ...
 dws-agent confirm --action-id AI-1 --argv <dws-command>
 ```
 
+[钉钉群助手](docs/overview/dingtalk-group-agent.md)可以监听一个明确配置的群。群成员真实 `@` 已授权账号并提交文本任务后，群机器人会在原群发接单和结果。
+
 运行时根目录由 `DWS_AGENT_HOME`（默认 `~/.claude/dws-agent`）决定，敏感子目录 `memory/`、`kb/`、`keys/` 强制 `0700`，文件级加密使用 Keychain 派生的 AES-GCM 密钥。
 
 ---
