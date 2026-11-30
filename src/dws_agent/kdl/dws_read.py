@@ -98,9 +98,12 @@ class DwsReader:
             return out  # doc read 默认 markdown 文本
 
     # -- identity ----------------------------------------------------------
+    def self_employee(self) -> Any:
+        return self._run(["contact", "user", "get-self"])
+
     def self_uid(self) -> Optional[str]:
         """本人 userId（contact user get-self → orgEmployeeModel.userId）。"""
-        d = self._run(["contact", "user", "get-self"])
+        d = self.self_employee()
         try:
             return d["result"][0]["orgEmployeeModel"]["userId"]
         except (KeyError, IndexError, TypeError):
@@ -155,6 +158,12 @@ class DwsReader:
         return None
 
     # -- messages（规范化展平）---------------------------------------------
+    def chat_mentions_page(self, group: str, *, start: str, end: str, cursor: str) -> Any:
+        return self._run(
+            ["chat", "message", "list-mentions"],
+            {"--group": group, "--start": start, "--end": end, "--cursor": cursor, "--limit": 30},
+        )
+
     def chat_search_messages(self, query: Optional[str] = None, at_me: bool = False,
                              user: Optional[str] = None,
                              conversation_ids: Optional[str] = None,

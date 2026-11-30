@@ -43,6 +43,10 @@ def main() -> int:
             fh.flush()
             os.fsync(fh.fileno())
 
+    if sys.argv[1:4] == ["chat", "message", "send-by-bot"] and "MOCK_BOT_RESPONSE" in os.environ:
+        sys.stdout.write(os.environ["MOCK_BOT_RESPONSE"])
+        return 0
+
     # Emit a deterministic readback line so the executor captures stdout.
     sys.stdout.write("mock-dws ok: %s\n" % " ".join(sys.argv[1:]))
     return 0
